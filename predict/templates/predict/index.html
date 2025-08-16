@@ -1,0 +1,11 @@
+
+{% extends 'predict/base.html' %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+  <div class="container py-5">
+    <h1 class="display-5 fw-bold">Heart Disease Prediction</h1>
+    <p class="col-md-8 fs-5">Enter basic health metrics and get a quick risk estimate using a machine learning model.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'predict' %}">Start Prediction</a>
+  </div>
+</div>
+{% endblock %}

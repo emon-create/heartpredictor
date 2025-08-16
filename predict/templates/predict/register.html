@@ -1,0 +1,25 @@
+
+{% extends 'predict/base.html' %}
+{% block content %}
+<h2>Create an account</h2>
+<form method="post" class="row g-3">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="col-md-6">
+      <label class="form-label">{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Register</button>
+  </div>
+</form>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('input').forEach(el => el.classList.add('form-control'));
+  });
+</script>
+{% endblock %}

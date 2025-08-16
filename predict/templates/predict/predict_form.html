@@ -1,0 +1,27 @@
+
+{% extends 'predict/base.html' %}
+{% block content %}
+<h2>Enter Patient Data</h2>
+<form method="post" class="row g-3">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="col-md-6">
+      <label class="form-label">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+      {% for error in field.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <div class="col-12">
+    <button type="submit" class="btn btn-success">Predict</button>
+  </div>
+</form>
+<script>
+  // Add Bootstrap classes to all inputs
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('input, select').forEach(el => el.classList.add('form-control'));
+  });
+</script>
+{% endblock %}

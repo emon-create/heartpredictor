@@ -1,0 +1,7 @@
+
+Django>=4.2,<5.1
+scikit-learn>=1.2
+joblib>=1.2
+numpy>=1.23
+# Optional: only if you plan to use the .h5 Keras model
+# tensorflow>=2.12
